@@ -21,6 +21,9 @@ end
 
 _G.Functions.getPlayerCar = function() : Model
     local char = _G.Functions.getChar()
+    if char:FindFirstChild("Humanoid") and char.Humanoid.SeatPart and char.Humanoid.SeatPart:IsA("VehicleSeat") then
+        return char.Humanoid.SeatPart.Parent
+    end
     if char:FindFirstChild("Humanoid") and char.Humanoid.SeatPart and char.Humanoid.SeatPart.Name == "DriverSeat" then
         return char.Humanoid.SeatPart.Parent
     end
