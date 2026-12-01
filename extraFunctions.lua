@@ -42,6 +42,10 @@ end
 
 _G.Functions.isPlayerInOwnCar = function() : boolean
     local char = _G.Functions.getChar()
+    --game:GetService("Players").LocalPlayer.PlayerGui.GameGui.VehicleGui["Vehicle Interface"]
+    if lp.PlayerGui.GameGui.VehicleGui:FindFirstChild("Vehicle Interface") then
+        return true
+    end
     if char.Humanoid.SeatPart and char.Humanoid.SeatPart.Parent:GetAttribute("Owner") == lp.Name then
         return true
     else
