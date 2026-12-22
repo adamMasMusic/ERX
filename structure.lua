@@ -8,6 +8,7 @@ for tab, tabData in ERXTabs do
     local name = tabData.Title:lower()
     structure[name] = {Tab = tab}
     for _, element in tabData.Elements or {} do
+        if not element.Title then continue end
         local elementName = element.Title:gsub(" ",""):gsub("👑", ""):gsub("/", ""):gsub("$", "")
         if element.__type ~= "Section" and element.__type ~= "Space" and element.__type ~= "Keybind" and element.__type ~= "Tab" then
             structure[name][elementName] = element
