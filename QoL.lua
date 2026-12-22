@@ -1,4 +1,24 @@
 if true then return warn("QoL is currently disabled because the latest ERX update broke it thanks Dante") end
+--[[
+TODO
+check if configs load
+check if I can touch config with writefile so I can make custom config saving
+check if I can load erx config
+convert to new style: noclip, respawn, invis
+remove pop all tires keybind since dorblx stole it
+lock invis for now since its not came back yet
+remove asset taker loader since it probably insta bans you
+add to custom feature needs to be moved to new custom feature place
+add my own car mods button
+sit in nearest car button
+rejoin ps button (only in ps) (keybind maybe idfk)
+locked textbox with ps code and maybe more ps info in its own section
+keep all loaded
+show all on minimap
+show stolen cars on minimap always
+make certain parts of map non collide like barrier between highways
+]]
+
 if _G.ERXQoL then
 	warn("QoL already loaded or is loading!")
 	return
@@ -17,7 +37,7 @@ local Window = _G.Window
 local ConfigManager = Window.ConfigManager
 local Tabs = _G.Tabs
 local structure = _G.ERXStructure
-local QoLConfig = ConfigManager:CreateConfig("ERXQoL") --TODO: check if this shit even works
+local QoLConfig = ConfigManager:CreateConfig("ERXQoL")
 
 local QoLSettings = {
     autoNoclip = false,
@@ -81,7 +101,6 @@ QoLConfig:Register("flingKeybind", flingKeybind)
 
 --[[
     NOCLIP
-    TODO: everything below
 ]]
 
 local Section = QoLTab:Section({ Title = "Noclip" })
