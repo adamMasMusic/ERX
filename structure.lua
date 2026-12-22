@@ -8,8 +8,19 @@ for tab, tabData in ERXTabs do
     local name = tabData.Title:lower()
     structure[name] = {Tab = tab}
     for _, element in tabData.Elements or {} do
+        local elementName = element.Title:gsub(" ",""):gsub("👑", ""):gsub("/", ""):gsub("$", "")
         if element.__type ~= "Section" and element.__type ~= "Space" and element.__type ~= "Keybind" and element.__type ~= "Tab" then
-            structure[name][element.Title:gsub(" ",""):gsub("👑", "")] = element
+            structure[name][elementName] = element
+        end
+        if element.__type == "Toggle" or element.__type == "Slider" or element.__type == "Input" then
+            structure[name][elementName .. "__Set"] = function(value: boolean)
+                element:Set(value)
+            end
+        end
+        if element.__type == "Button" then
+            structure[name][elementName .. "__Run"] = function()
+                return element.Callback()
+            end
         end
     end
 end
