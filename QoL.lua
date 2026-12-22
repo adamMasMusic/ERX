@@ -1,3 +1,4 @@
+if true then return warn("QoL is currently disabled because the latest ERX update broke it thanks Dante") end
 if _G.ERXQoL then
 	warn("QoL already loaded or is loading!")
 	return
