@@ -5,7 +5,7 @@ local ERXTabs = _G.Tabs
 local structure = {}
 
 for tab, tabData in ERXTabs do
-    local name = tabData.Title:lower()
+    local name = tabData.Title:lower():gsub(" ","")
     structure[name] = {Tab = tab}
     for _, element in tabData.Elements or {} do
         if not element.Title then continue end
