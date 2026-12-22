@@ -8,9 +8,7 @@ _G.ERXQoL = true
 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/adamMasMusic/ERX/refs/heads/main/structure.lua"))()
 
-repeat
-	task.wait()
-until _G.ERXStructure
+repeat task.wait() until _G.ERXStructure
 
 local userInputService = game:GetService("UserInputService")
 
@@ -19,74 +17,74 @@ local Window = _G.Window
 local ConfigManager = Window.ConfigManager
 local Tabs = _G.Tabs
 local structure = _G.ERXStructure
-local QoLConfig = ConfigManager:CreateConfig("ERXQoL")
+local QoLConfig = ConfigManager:CreateConfig("ERXQoL") --TODO: check if this shit even works
 
-local QoLTab = Window:Tab({
-	Title = "QoL",
-	Icon = "settings",
-	Locked = false,
-})
+local QoLSettings = {
+    autoNoclip = false,
+    flingKeybindEnabled = false,
+    currentFlingKeybind = Enum.KeyCode.V
+}
 
-local Section = QoLTab:Section({
-	Title = "Flinging",
-})
+local QoLTab = Window:Tab({ Title = "QoL", Icon = "settings", Locked = false })
 
-local originalWalkFling = nil
-local originalCarFling = nil
+--[[
+    FLING
+]]
+
+local Section = QoLTab:Section({ Title = "Flinging" })
 
 local autoNoclipToggle = QoLTab:Toggle({
-	Title = "Auto noclip",
+    Title = "Auto noclip",
 	Desc = "Auto toggles noclip for walk fling and car fling",
 	Value = false,
-	Callback = function(state)
-		if state then
-			originalWalkFling = hookfunction(structure.trolling.WalkFling.Callback, function(toggleState)
-				structure.localPlayer.Noclip:Set(toggleState)
-				return originalWalkFling(toggleState)
-			end)
-			originalCarFling = hookfunction(structure.trolling.CarFling.Callback, function(toggleState)
-				structure.vehicleMods.NoCollision:Set(toggleState)
-				return originalCarFling(toggleState)
-			end)
-		else
-			if originalWalkFling then
-				hookfunction(structure.trolling.WalkFling.Callback, originalWalkFling)
-			end
-			if originalCarFling then
-				hookfunction(structure.trolling.CarFling.Callback, originalCarFling)
-			end
-		end
-	end,
+    Callback = function(state)
+        QoLSettings.autoNoclip = state
+    end
 })
 QoLConfig:Register("autoNoclipToggle", autoNoclipToggle)
 
-local flingKeybindEnabled = true
+local WalkFling; WalkFling = hookfunction(structure.trolling.WalkFling.Callback, function(...)
+    if QoLSettings.autoNoclip then
+        structure.localPlayer.Noclip__Set(...)
+        WalkFling(...)
+    else
+        WalkFling(...)
+    end
+end)
+local CarFling; CarFling = hookfunction(structure.trolling.CarFling.Callback, function(...): ...any
+    if QoLSettings.autoNoclip then
+        structure.vehiclemods.VehicleNoclip__Set(...)
+        CarFling(...)
+    else
+        CarFling(...)
+    end
+end)
 
 local flingKeybindToggle = QoLTab:Toggle({
 	Title = "Enable Fling Keybind",
 	Desc = "Choose if you want the fling keybind enabled",
 	Value = true,
 	Callback = function(state)
-		flingKeybindEnabled = state
-	end,
+		QoLSettings.flingKeybindEnabled = state
+	end
 })
 QoLConfig:Register("flingKeybindToggle", flingKeybindToggle)
-
-local currentFlingKeybind = Enum.KeyCode.V
-
 local flingKeybind = QoLTab:Keybind({
 	Title = "Fling Keybind",
 	Desc = "Toggle fling with a single press of a button (if you are in car it does car fling otherwise walk fling)",
 	Value = "V",
 	Callback = function(v)
-		currentFlingKeybind = Enum.KeyCode[v]
+		QoLSettings.currentFlingKeybind = Enum.KeyCode[v]
 	end,
 })
 QoLConfig:Register("flingKeybind", flingKeybind)
 
-local Section = QoLTab:Section({
-	Title = "Noclip",
-})
+--[[
+    NOCLIP
+    TODO: everything below
+]]
+
+local Section = QoLTab:Section({ Title = "Noclip" })
 
 local noclipKeybindEnabled = true
 
@@ -253,7 +251,7 @@ task.spawn(function()
 			return
 		end
 
-		if flingKeybindEnabled and input.KeyCode == currentFlingKeybind then
+		if QoLSettings.flingKeybindEnabled and input.KeyCode == QoLSettings.currentFlingKeybind then
 			if
 				game.Players.LocalPlayer.Character
 				and game.Players.LocalPlayer.Character.Humanoid
