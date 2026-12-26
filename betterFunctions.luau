@@ -135,7 +135,7 @@ function betterFunctions.createMapIcon(name: string, icon: string, isNotObjectiv
     setreadonly(mapMarkers.icons, true)
 
     if isNotObjective then
-        local _, nonObjectiveIcons = debug.getupvalue(mapMarkers.isObjective, 1)
+        local nonObjectiveIcons = debug.getupvalue(mapMarkers.isObjective, 1)
         if type(nonObjectiveIcons) == "table" then
             nonObjectiveIcons[name] = true
         end
