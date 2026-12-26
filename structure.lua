@@ -2,7 +2,9 @@ repeat task.wait() until _G.Tabs and _G.WindUI
 
 local ERXTabs = _G.Tabs
 
-repeat task.wait() until ERXTabs.Main.Elements[18]
+repeat task.wait() until ERXTabs.Main.Elements[15]
+repeat task.wait() until ERXTabs.Trolling.Elements[15]
+repeat task.wait() until ERXTabs.Settings.Elements[10]
 
 local structure = {}
 
