@@ -12,7 +12,7 @@ local WindUI = _G.WindUI
 local remotes = {}
 local network = nil
 repeat
-    network = filtergc("table", { Keys = { "Fire", "Invoke", "_Init", "getRemote" } })
+    network = filtergc("table", { Keys = { "Fire", "Invoke", "_Init", "getRemote" } }, true)
     task.wait(1)
 until network
 
