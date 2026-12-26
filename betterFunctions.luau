@@ -127,4 +127,19 @@ function betterFunctions.leavePSQueue(): string
     return PrivateServers:WaitForChild("LeaveQueue"):InvokeServer()
 end
 
+function betterFunctions.createMapIcon(name: string, icon: string, isNotObjective: boolean)
+    local mapMarkers = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("MapMarkers"))
+
+    setreadonly(mapMarkers.icons, false)
+    mapMarkers.icons[name] = icon
+    setreadonly(mapMarkers.icons, true)
+
+    if isNotObjective then
+        local _, nonObjectiveIcons = debug.getupvalue(mapMarkers.isObjective, 1)
+        if type(nonObjectiveIcons) == "table" then
+            nonObjectiveIcons[name] = true
+        end
+    end
+end
+
 return betterFunctions
