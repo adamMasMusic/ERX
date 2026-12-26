@@ -2,6 +2,8 @@ repeat task.wait() until _G.Tabs and _G.WindUI
 
 local ERXTabs = _G.Tabs
 
+repeat task.wait() until ERXTabs.Main.Elements[18]
+
 local structure = {}
 
 for tab, tabData in ERXTabs do
